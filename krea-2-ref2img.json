@@ -1,0 +1,884 @@
+{
+  "id": "e487f68f-e616-44b5-9d4b-d58add2f464e",
+  "revision": 0,
+  "last_node_id": 113,
+  "last_link_id": 354,
+  "nodes": [
+    {
+      "id": 20,
+      "type": "ClownsharKSampler_Beta",
+      "pos": [
+        290,
+        -150
+      ],
+      "size": [
+        350,
+        420
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 346
+        },
+        {
+          "name": "positive",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 302
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 23
+        },
+        {
+          "name": "latent_image",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 336
+        },
+        {
+          "name": "sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        },
+        {
+          "name": "guides",
+          "shape": 7,
+          "type": "GUIDES",
+          "link": null
+        },
+        {
+          "name": "options",
+          "shape": 7,
+          "type": "OPTIONS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            114
+          ]
+        },
+        {
+          "name": "denoised",
+          "type": "LATENT",
+          "links": null
+        },
+        {
+          "name": "options",
+          "type": "OPTIONS",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "RES4LYF",
+        "ver": "7b8b03f316ac8e05b0caf3a9de43e02c5ad56859",
+        "Node name for S&R": "ClownsharKSampler_Beta",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0.5,
+        "exponential/ddim",
+        "beta57",
+        8,
+        -1,
+        1,
+        1,
+        0,
+        "fixed",
+        "standard",
+        false
+      ]
+    },
+    {
+      "id": 8,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        -30,
+        -10
+      ],
+      "size": [
+        230,
+        50
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 301
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Negative (Zero Out)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 35,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        -590,
+        -320
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 354
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            240
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.27.0",
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "nearest-exact",
+        2,
+        8
+      ]
+    },
+    {
+      "id": 36,
+      "type": "VAEEncode",
+      "pos": [
+        -240,
+        -280
+      ],
+      "size": [
+        140,
+        50
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 240
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 71
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            336
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.27.0",
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 65,
+      "type": "DiffusionModelLoaderKJ",
+      "pos": [
+        -820,
+        420
+      ],
+      "size": [
+        400,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "extra_state_dict",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            344
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "588badc5252c2b483c8b37110f155973cf39e325",
+        "Node name for S&R": "DiffusionModelLoaderKJ"
+      },
+      "widgets_values": [
+        "krea2_raw_int8_convrot.safetensors",
+        "default",
+        "default",
+        false,
+        "auto",
+        true
+      ]
+    },
+    {
+      "id": 29,
+      "type": "TextEncodeKrea2",
+      "pos": [
+        -600,
+        -140
+      ],
+      "size": [
+        500,
+        450
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 345
+        },
+        {
+          "name": "system_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 353
+        },
+        {
+          "name": "mask1",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "mask2",
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            301,
+            302
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-krea2-text-encoder",
+        "ver": "1.0.6",
+        "Node name for S&R": "TextEncodeKrea2"
+      },
+      "widgets_values": [
+        "",
+        1,
+        0,
+        "before prompt",
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VAEDecode",
+      "pos": [
+        720,
+        -150
+      ],
+      "size": [
+        180,
+        50
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 114
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 343
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            4,
+            347
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 13,
+      "type": "CLIPLoader",
+      "pos": [
+        -1070,
+        70
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            345
+          ]
+        }
+      ],
+      "title": "CLIP Loader - Krea2",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ]
+    },
+    {
+      "id": 37,
+      "type": "VAELoader",
+      "pos": [
+        -590,
+        -450
+      ],
+      "size": [
+        280,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            71,
+            343
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.27.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "wan_2.1_vae.safetensors"
+      ]
+    },
+    {
+      "id": 113,
+      "type": "LoadImage",
+      "pos": [
+        -1070,
+        -320
+      ],
+      "size": [
+        350,
+        330
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            352,
+            353,
+            354
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.27.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "photo-1558408487-6fad66a26224.avif",
+        "image"
+      ]
+    },
+    {
+      "id": 112,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        980,
+        320
+      ],
+      "size": [
+        480,
+        500
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 347
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 352
+        }
+      ],
+      "outputs": [
+        {
+          "dir": 4,
+          "name": "images",
+          "shape": 3,
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2606200020",
+        "comparer_mode": "Slide"
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": ""
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": ""
+          }
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [
+        980,
+        -150
+      ],
+      "size": [
+        480,
+        410
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 111,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -350,
+        420
+      ],
+      "size": [
+        520,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 344
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            346
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.27.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "krea2_raw_to_turbo_r256_comfy.safetensors",
+        1
+      ]
+    }
+  ],
+  "links": [
+    [
+      4,
+      3,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      8,
+      0,
+      20,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      71,
+      37,
+      0,
+      36,
+      1,
+      "VAE"
+    ],
+    [
+      114,
+      20,
+      0,
+      3,
+      0,
+      "LATENT"
+    ],
+    [
+      240,
+      35,
+      0,
+      36,
+      0,
+      "IMAGE"
+    ],
+    [
+      301,
+      29,
+      0,
+      8,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      302,
+      29,
+      0,
+      20,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      336,
+      36,
+      0,
+      20,
+      3,
+      "LATENT"
+    ],
+    [
+      343,
+      37,
+      0,
+      3,
+      1,
+      "VAE"
+    ],
+    [
+      344,
+      65,
+      0,
+      111,
+      0,
+      "MODEL"
+    ],
+    [
+      345,
+      13,
+      0,
+      29,
+      0,
+      "CLIP"
+    ],
+    [
+      346,
+      111,
+      0,
+      20,
+      0,
+      "MODEL"
+    ],
+    [
+      347,
+      3,
+      0,
+      112,
+      0,
+      "IMAGE"
+    ],
+    [
+      352,
+      113,
+      0,
+      112,
+      1,
+      "IMAGE"
+    ],
+    [
+      353,
+      113,
+      0,
+      29,
+      2,
+      "IMAGE"
+    ],
+    [
+      354,
+      113,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.49715909090909083,
+      "offset": [
+        1735.9714285714288,
+        710
+      ]
+    },
+    "workflow_notes": "Krea 2 reference to image workflow (WIP) by Infearia.",
+    "reroutes": [
+      {
+        "id": 2,
+        "pos": [
+          -280,
+          -356
+        ],
+        "linkIds": [
+          71,
+          343
+        ]
+      },
+      {
+        "id": 3,
+        "parentId": 2,
+        "pos": [
+          620,
+          -336
+        ],
+        "linkIds": [
+          343
+        ]
+      },
+      {
+        "id": 5,
+        "pos": [
+          950,
+          -136
+        ],
+        "linkIds": [
+          4,
+          347
+        ]
+      },
+      {
+        "id": 8,
+        "parentId": 9,
+        "pos": [
+          -660,
+          344
+        ],
+        "linkIds": [
+          352
+        ]
+      },
+      {
+        "id": 9,
+        "parentId": 10,
+        "pos": [
+          -660,
+          -86
+        ],
+        "linkIds": [
+          352,
+          353
+        ]
+      },
+      {
+        "id": 10,
+        "pos": [
+          -660,
+          -306
+        ],
+        "linkIds": [
+          352,
+          353,
+          354
+        ]
+      }
+    ],
+    "frontendVersion": "1.45.20",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": false,
+    "VHS_KeepIntermediate": true,
+    "linkExtensions": [
+      {
+        "id": 4,
+        "parentId": 5
+      },
+      {
+        "id": 71,
+        "parentId": 2
+      },
+      {
+        "id": 343,
+        "parentId": 3
+      },
+      {
+        "id": 347,
+        "parentId": 5
+      },
+      {
+        "id": 352,
+        "parentId": 8
+      },
+      {
+        "id": 353,
+        "parentId": 9
+      },
+      {
+        "id": 354,
+        "parentId": 10
+      }
+    ]
+  },
+  "version": 0.4
+}
